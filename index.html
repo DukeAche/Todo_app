@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern To-Do App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>My Tasks</h1>
+            <div class="header-controls">
+                <input type="search" id="search-input" placeholder="Search tasks...">
+                <button id="theme-toggle-btn">
+                    <svg id="theme-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </button>
+            </div>
+        </header>
+
+        <main class="app-main">
+            <form id="add-task-form" class="add-task-container">
+                <input type="text" id="task-title-input" placeholder="What do you need to do?" required>
+                <div class="task-meta-inputs">
+                    <input type="date" id="task-due-date-input">
+                    <select id="task-category-input">
+                        <option value="work">Work</option>
+                        <option value="personal">Personal</option>
+                        <option value="study">Study</option>
+                    </select>
+                    <select id="task-priority-input">
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+                <button type="submit">Add Task</button>
+            </form>
+
+            <div class="filter-controls">
+                <select id="filter-status">
+                    <option value="all">All</option>
+                    <option value="pending">Pending</option>
+                    <option value="completed">Completed</option>
+                </select>
+                <select id="filter-category">
+                    <option value="all">All Categories</option>
+                    <option value="work">Work</option>
+                    <option value="personal">Personal</option>
+                    <option value="study">Study</option>
+                </select>
+                <input type="date" id="filter-date-start">
+                <input type="date" id="filter-date-end">
+                <button id="clear-filters-btn">Clear Filters</button>
+            </div>
+
+            <ul id="task-list" class="task-list">
+                <!-- Tasks will be dynamically inserted here -->
+            </ul>
+        </main>
+    </div>
+
+    <div id="reminder-notification" class="notification">
+        <p id="reminder-text"></p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
